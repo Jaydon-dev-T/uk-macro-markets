@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Macro & Markets</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <p class="eyebrow">ECONOMIC DATA TRACKER</p>
+        <h1>UK Macro & Markets</h1>
+        <p class="subtitle">Tracking UK inflation and key economic indicators.</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <p class="label">UK CPI annual inflation</p>
+            <h2 id="latest-value">Loading...</h2>
+            <p id="latest-period" class="muted">Fetching latest ONS data</p>
+        </section>
+
+        <section class="panel">
+            <h2>Consumer Price Inflation</h2>
+            <p class="muted">Annual percentage change, monthly observations</p>
+            <div class="chart-container">
+                <canvas id="cpi-chart"></canvas>
+            </div>
+        </section>
+
+        <p id="status" class="muted">Preparing data...</p>
+    </main>
+
+    <footer>
+        <p>
+            Source: Office for National Statistics (ONS),
+            <a href="https://www.ons.gov.uk/economy/inflationandpriceindices"
+               target="_blank" rel="noopener noreferrer">Inflation and price indices</a>.
+        </p>
+        <p>Data subject to ONS revisions.</p>
+    </footer>
+
+    <script src="chart.js"></script>
+</body>
+</html>

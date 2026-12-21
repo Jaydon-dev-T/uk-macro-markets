@@ -13,6 +13,7 @@ ONS_URL = (
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = PROJECT_DIR / "data" / "uk_cpi.csv"
+SITE_DATA_FILE = PROJECT_DIR / "site" / "uk_cpi.csv"
 
 DATE_PATTERN = re.compile(r"^\d{4} (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)$")
 
@@ -55,6 +56,12 @@ def main():
     )
 
     with DATA_FILE.open("w", newline="", encoding="utf-8") as csv_file:
+        writer = csv.writer(csv_file)
+        writer.writerow(["period", "cpi_annual_rate_percent"])
+        writer.writerows(observations)
+
+    SITE_DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with SITE_DATA_FILE.open("w", newline="", encoding="utf-8") as csv_file:
         writer = csv.writer(csv_file)
         writer.writerow(["period", "cpi_annual_rate_percent"])
         writer.writerows(observations)
